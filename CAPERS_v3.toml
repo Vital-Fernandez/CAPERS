@@ -3,18 +3,23 @@ version = '0.2'
 sample = 'CAPERS_COSMOS_V0.2.1'
 #sample = 'CAPERS_EGS_V0.2.2' #'CAPERS_EGS_V0.2.1' #'CAPERS_EGS_V0.2'
 #sample = 'CAPERS_UDS_V0.1'
+#sample = 'CAPERS_UDS_V5'
 core_sample_list = ['CAPERS_UDS_V0.1', 'CAPERS_COSMOS_V0.2.1', 'CAPERS_EGS_V0.2.2']
 
 [file_structure]
-observations_folder = '/home/vital/Astrodata/CAPERS'
-data_folder = '/home/vital/Dropbox/Astrophysics/Data/CAPERS/sample'
-source_folder = '/home/vital/Dropbox/Astrophysics/Data/CAPERS/source'
+#observations_folder = '/home/vital/Astrodata/CAPERS'
+#data_folder = '/home/vital/Dropbox/Astrophysics/Data/CAPERS/sample'
+#source_folder = '/home/vital/Dropbox/Astrophysics/Data/CAPERS/source'
+observations_folder = 'D:\astro_data\CAPERS'
+data_folder = 'D:\Dropbox\Astrophysics\Data\CAPERS\sample'
+source_folder = 'D:\Dropbox\Astrophysics\Data\CAPERS\source'
 
 'CAPERS_COSMOS_V0.2_redshift_file' = 'CAPERS_COSMOS_master_yield_v3.csv'
 'CAPERS_UDS_V0.1_redshift_file' = 'CAPERS_UDS_master_yield_v2.csv'
 'CAPERS_EGS_V0.2.1_redshift_file' = 'CAPERS_EGS_master_yield_v2.csv'
 'CAPERS_EGS_V0.2.2_redshift_file' = 'CAPERS_EGS_master_yield_v2.csv'
 'CAPERS_COSMOS_V0.2.1_redshift_file' = 'CAPERS_COSMOS_master_yield_v3.csv'
+'CAPERS_UDS_V5_redshift_file' = 'CAPERS-UDS_master_yield_v5_nominal_epoch2.csv'
 
 prism_bands = '/home/vital/Dropbox/Astrophysics/Data/CAPERS/data/CAPERS_EGS_V0.2/CAPERs_prism_lines_v2.txt'
 trace_file =  "capers_trace_coordinates.txt"
