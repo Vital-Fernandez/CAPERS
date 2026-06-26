@@ -28,18 +28,21 @@ z = 9.287
 
 spec = lime.Spectrum.from_file(fname, instrument='nirspec', redshift=z)
 spec.unit_conversion('AA', 'FLAM')
-spec.res_power = R_interpolator(spec.wave.data)
+spec.plot.spectrum(rest_frame=True)
 
-# spec.check.bands('119334_bands.txt', ref_bands=prism_bands_df, fit_cfg=cfg_file, obj_cfg_prefix='119334', exclude_continua=False)
 
-spec.fit.frame('119334_bands.txt', fit_cfg=cfg_file, default_cfg_prefix='119334', cont_from_bands=True, err_from_bands=True)
-spec.save_frame('119334_deblend2.txt')
-spec.fit.report()
-print(spec.frame.amp)           
-print(spec.fit.line.amp)        
-                                # spec.plot.spectrum(bands='119334_bands.txt', rest_frame=True)
-spec.plot.bands('O3_5008A', rest_frame=True, show_err=True)
-spec.plot.bands('H1_4342A', rest_frame=True, show_err=True)
-# spec.fit.log
-
-spec.plot.spectrum()
+# spec.res_power = R_interpolator(spec.wave.data)
+#
+# # spec.check.bands('119334_bands.txt', ref_bands=prism_bands_df, fit_cfg=cfg_file, obj_cfg_prefix='119334', exclude_continua=False)
+#
+# spec.fit.frame('119334_bands.txt', fit_cfg=cfg_file, default_cfg_prefix='119334', cont_from_bands=True, err_from_bands=True)
+# spec.save_frame('119334_deblend2.txt')
+# spec.fit.report()
+# print(spec.frame.amp)
+# print(spec.fit.line.amp)
+#                                 # spec.plot.spectrum(bands='119334_bands.txt', rest_frame=True)
+# spec.plot.bands('O3_5008A', rest_frame=True, show_err=True)
+# spec.plot.bands('H1_4342A', rest_frame=True, show_err=True)
+# # spec.fit.log
+#
+# spec.plot.spectrum()

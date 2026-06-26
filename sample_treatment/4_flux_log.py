@@ -56,18 +56,18 @@ for sample in sample_list:
     df_dict[sample] = flux_sample.frame
 
     # Save individual fluxes
-    flux_sample.save_frame(source_folder/f'CAPERS_{sample}_flux_log.csv')
-    flux_sample.save_frame(source_folder/f'CAPERS_{sample}_flux_log.txt')
+    flux_sample.save_frame(source_folder/f'CAPERS_{sample}_flux_log_v0.csv')
+    flux_sample.save_frame(source_folder/f'CAPERS_{sample}_flux_log_v0.txt')
 
 # Combined the dataframes
 df_combined = pd.concat(list(df_dict.values()), ignore_index=False)
 
 # Save the combined frame
-flux_log_address = source_folder/f'CAPERS_FIELDS_flux_log.csv'
-lime.save_frame(flux_log_address, df_combined)
+fname = source_folder / capers_cfg['file_structure']['flux_sample_address']
+lime.save_frame(fname, df_combined)
 
-flux_log_address = source_folder/f'CAPERS_FIELDS_flux_log.txt'
-lime.save_frame(flux_log_address, df_combined)
+fname = fname.with_suffix('.txt')
+lime.save_frame(fname, df_combined)
 
 # # Load the sample table (create daily back-up if necessary)
 # norm_flux = capers_cfg['data']['norm_flux']

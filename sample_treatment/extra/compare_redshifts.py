@@ -3,6 +3,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import lime
 
+lime.lineDB
+
 s_fname = '/home/vital/Dropbox/Astrophysics/Data/CAPERS/source/group1_egs_final.csv'
 s_df = pd.read_csv(s_fname)
 s_df.rename(columns={'Galaxy': 'MPT_number'}, inplace=True)

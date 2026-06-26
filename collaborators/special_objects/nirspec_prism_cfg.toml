@@ -1,0 +1,52 @@
+[bands_template]
+line_list = ['H1_1216A', 'He2_1640A', 'C3_1909A', 'Ne5_3426A', 'O2_3726A', 'O2_3729A', 'Ne3_3869A', 'He1_3889A',
+             'H1_3889A', 'H1_4102A', 'H1_4340A', 'O3_4363A', 'H1_4861A', 'O3_4959A', 'O3_5007A', 'He1_5876A', 'N2_6548A',
+             'H1_6563A', 'N2_6583A', 'S2_6716A', 'S2_6731A', 'O2_7319A', 'O2_7320A', 'O2_7330A', 'O2_7331A', 'S3_9068A',
+             'S3_9530A', 'He1_10832A', 'H1_10941A', 'Fe2_12570A', 'H1_12822A', 'Fe2_16440A', 'H1_18756A', 'H1_26259A',
+             'PAH_33000A', 'H1_40523A']
+
+[default_line_fitting]
+continuum.degree_list = [3, 5, 6, 7]
+continuum.emis_threshold = [3, 2, 2, 1.5]
+
+map_band_vsigma.O2_3726A = 200
+map_band_vsigma.O2_3729A = 200
+map_band_vsigma.H1_4861A = 200
+map_band_vsigma.O3_4959A = 200
+map_band_vsigma.O3_5007A = 200
+map_band_vsigma.H1_6563A = 200
+map_band_vsigma.N2_6548A = 200
+map_band_vsigma.N2_6583A = 200
+
+transitions.O2_3726A_m.wavelength = 3728.484
+transitions.Ne3_3869A_m.wavelength = 3883.35
+transitions.H1_4861A_m.wavelength = 4943.74
+transitions.S2_6716A_m.wavelength = 6725.48
+transitions.O2_7319A_m.wavelength = 7326.845
+
+He2_1640A_m = 'He2_1640A+O3_1661A+O3_1666A'
+O2_3726A_m = "O2_3726A+O2_3729A"
+Ne3_3869A_m = "Ne3_3869A+H1_3889A+He1_3889A"
+Ne3_3869A_b = "Ne3_3869A+H1_3889A_m"
+H1_3889A_m = "H1_3889A+He1_3889A"
+Ne3_3968A_m = "Ne3_3968A+H1_3970A"
+H1_4340A_b = "H1_4340A+O3_4363A"
+H1_4340A_m = "H1_4340A+O3_4363A"
+
+H1-O3_4861A_b = "H1_4861A+O3_5007A_m"
+H1_4861A_b = "H1_4861A+O3_4959A+O3_5007A"
+H1_4861A_m = "H1_4861A+O3_4959A+O3_5007A"
+O3_5007A_b = "O3_5007A+O3_4959A"
+O3_5007A_m = "O3_5007A+O3_4959A"
+
+H1_6563A_b = "H1_6563A_m+S2_6716A_m"
+H1-S2_6563A_b = "H1_6563A_m+S2_6716A_m"
+H1-S2_6563A_m = "H1_6563A+N2_6583A+N2_6548A+S2_6716A+S2_6731A"
+H1_6563A_m = "H1_6563A+N2_6583A+N2_6548A"
+S2_6716A_m = "S2_6716A+S2_6731A"
+
+O2_7319A_m = "O2_7319A+O2_7320A+O2_7330A+O2_7331A"
+He1_10832A_m = "He1_10832A+H1_10941A"
+He1_10832A_b = "He1_10832A+H1_10941A"
+
+[153965_line_fitting]

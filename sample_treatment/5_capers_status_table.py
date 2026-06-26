@@ -9,6 +9,7 @@ from support.tools import create_backup, capers_load_function
 # Load configuration
 cfg_file = '../CAPERS_v3.toml'
 capers_cfg = lime.load_cfg(cfg_file)
+lime.theme.set_style('dark')
 
 # Get sample information
 version = capers_cfg['meta']['version']
@@ -108,28 +109,30 @@ out_df.insert(6, 'z_UNICORN', col_data)    # inserts it at position i
 title = (f'CAPERS (UDS_V0.1, COSMOS_V0.2.1, EGS_V0.2.2) line centroid redshifts\n'
          f'({out_df["z_centroid"].notnull().sum()}/{out_df.index.size} galaxies)')
 
-with rc_context(lime.theme.fig_defaults()):
+idcs = out_df["z_centroid"] > 0
+fig_cfg = {"figure.dpi": 500, "figure.figsize": (18, 6), 'legend.fontsize': 9, "axes.labelsize": 30, 'xtick.labelsize': 26, 'ytick.labelsize': 26, }
+with rc_context(lime.theme.fig_defaults(user_fig=fig_cfg)):
     fig, ax = plt.subplots()
-    ax.hist(out_df['z_centroid'], edgecolor='black')  # Customize bins as needed
+    ax.hist(out_df.loc[idcs, 'z_centroid'], color='#f7d560', edgecolor=lime.theme.colors['fg'])  # Customize bins as needed
     ax.set_xlabel('Redshift')  # Adding x-axis label
     ax.set_ylabel('Frequency')
     ax.set_title(title)  # Adding title
-    plt.savefig(source_folder/f'CAPERs_LineRedshifts_v0.png', bbox_inches='tight')
+    plt.savefig(source_folder/f'CAPERs_LineRedshifts_v2_dark.png', bbox_inches='tight')
     # plt.show()
 
 
-# Add object notes
-out_df['Notes'] = 'none'
-for sample_name in ['COSMOS', 'UDS', 'EGS']:
-    fname = source_folder/f'CAPERS_{sample_name}_notes.txt'
-    df_notes = pd.read_csv(fname, sep=',', header=0, index_col=0)
-    for id_label in df_notes.index:
-        mask = (out_df.index.get_level_values('id') == id_label) & (out_df.index.get_level_values('sample').str.contains(sample_name))
-        matching_index = out_df.index[mask]
-        out_df.loc[matching_index, 'Notes'] = df_notes.loc[id_label, 'Notes']
-        # Or get just the matching indexes
-
-# Save the file
-lime.save_frame(source_folder/'CAPERS_fields_LineRedshifts_v0.txt', out_df)
-lime.save_frame(source_folder/'CAPERS_fields_LineRedshifts_v0.csv', out_df)
+# # Add object notes
+# out_df['Notes'] = 'none'
+# for sample_name in ['COSMOS', 'UDS', 'EGS']:
+#     fname = source_folder/f'CAPERS_{sample_name}_notes.txt'
+#     df_notes = pd.read_csv(fname, sep=',', header=0, index_col=0)
+#     for id_label in df_notes.index:
+#         mask = (out_df.index.get_level_values('id') == id_label) & (out_df.index.get_level_values('sample').str.contains(sample_name))
+#         matching_index = out_df.index[mask]
+#         out_df.loc[matching_index, 'Notes'] = df_notes.loc[id_label, 'Notes']
+#         # Or get just the matching indexes
+#
+# # Save the file
+# lime.save_frame(source_folder/'CAPERS_fields_LineRedshifts_v2.txt', out_df)
+# lime.save_frame(source_folder/'CAPERS_fields_LineRedshifts_v2.csv', out_df)
 

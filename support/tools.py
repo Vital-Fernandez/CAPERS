@@ -12,7 +12,7 @@ from lime.tools import pd_get
 
 Z_FUNC_CMAP = ZScaleInterval()
 
-TARGET_COMPONENTS = np.array(['emission', 'cosmic-ray', 'doublet', 'absorption', 'dead-pixel'])
+TARGET_COMPONENTS = np.array(['emission', 'cosmic-ray', 'doublet-em', 'absorption', 'dead-pixel'])
 
 def recover_bands(ref_bands, fname, spec, components_detection=False, fit_confg=None):
 
