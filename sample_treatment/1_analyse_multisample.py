@@ -9,13 +9,13 @@ lime.theme.set_style('dark')
 lime.lineDB.set_database(vacuum_waves=True)
 
 
-# review_fname = Path('/home/vital/Dropbox/Astrophysics/Data/CAPERS/source/summary/Prismatic_comparison/CAPERS_v0.4_COSMOS_missmatch_v4.csv')
-review_fname = Path('/home/vital/Dropbox/Astrophysics/Data/CAPERS/source/summary/Prismatic_comparison/CAPERS_v0.4_EGS_missmatch_v4.csv')
-obj_df = lime.load_frame(review_fname)
-targets_arr = np.unique(obj_df.id.to_numpy())
+# # review_fname = Path('/home/vital/Dropbox/Astrophysics/Data/CAPERS/source/summary/Prismatic_comparison/CAPERS_v0.4_COSMOS_missmatch_v4.csv')
+# review_fname = Path('/home/vital/Dropbox/Astrophysics/Data/CAPERS/source/summary/Prismatic_comparison/CAPERS_v0.4_EGS_missmatch_v4.csv')
+# obj_df = lime.load_frame(review_fname)
+# targets_arr = np.unique(obj_df.id.to_numpy())
 
 # for sample in ['CAPERS-EGS_DR0.4', 'CAPERS-COSMOS_DR0.4', 'CAPERS-UDS_DR0.4']:
-for sample in ['CAPERS-EGS_DR0.4']:
+for sample in ['CAPERS-COSMOS_DR0.4']:
 
     cfg_file = '../CAPERS_v3.toml'
     capers_cfg = lime.load_cfg(cfg_file)
@@ -57,7 +57,7 @@ for sample in ['CAPERS-EGS_DR0.4']:
                                norm_flux=norm_flux, folder_obs=observations_folder)
 
     # Treatment selection
-    start_object = 53
+    start_object = 0
     ASPECT_CHECK = False
     ASPECT_REDSHIFT = False
     REDSHIFT_CHECK = True
@@ -67,7 +67,10 @@ for sample in ['CAPERS-EGS_DR0.4']:
     # Determine the objects to treat
     tier_df = files_sample.frame.sort_values(by='z_UNICORN', ascending=[False])
     # obj_list = tier_df.index.get_level_values('id').unique()
-    obj_list = targets_arr
+    # obj_list = targets_arr
+
+    idcs = files_sample.frame.MPT_number == 79367
+    obj_list = files_sample.frame.loc[idcs].index.get_level_values('id').unique()
 
     # Loop through the objects
     counter = 0
@@ -117,6 +120,7 @@ for sample in ['CAPERS-EGS_DR0.4']:
                     # Load spectrum
                     spec = files_sample.get_spectrum(idx_obj, redshift=z_obj, detection_file=obj_comps_file,
                                                      file_path=file_path)
+                    spec.plot.spectrum()
 
                     # Check for full nan spectra
                     if spec is None: failing_opening[MPT] = file_path; continue
@@ -198,6 +202,7 @@ for sample in ['CAPERS-EGS_DR0.4']:
                             # Run the fitting:
                             spec.fit.frame(in_bands, fit_cfg=capers_cfg, default_cfg_prefix='default_prism',
                                            obj_cfg_prefix=obj_cfg_section, cont_source='central', err_from_bands=False)
+                            spec.plot.spectrum()
 
                             # Review measurements
                             if spec.frame.index.size > 0:

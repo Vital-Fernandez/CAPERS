@@ -24,12 +24,10 @@ data_folder = Path(capers_cfg['file_structure']['data_folder'])
 source_folder = Path(capers_cfg['file_structure']['source_folder'])
 norm_flux = capers_cfg['data']['norm_flux']
 
-prismatic_data = f''
-
 file_sample_fname = source_folder/capers_cfg['file_structure']['file_sample_address']
 create_backup(file_sample_fname)
-files_sample = lime.Sample(file_sample_fname, levels=["sample", "id", "pointing"],
-                           load_function=capers_load_function, norm_flux=norm_flux, folder_obs=observations_folder)
+files_sample = lime.Sample(file_sample_fname, levels=["sample", "id", "pointing"],  load_function=capers_load_function,
+                           norm_flux=norm_flux, folder_obs=observations_folder)
 
 flux_sample_fname =source_folder/capers_cfg['file_structure']['flux_sample_address']
 create_backup(flux_sample_fname)
@@ -66,6 +64,7 @@ columns_dead = ['z_med', 'disp', 'alias', 'z_best',
 out_df = out_df.drop(columns_dead, axis=1)
 out_df.rename(columns = {'z_gaussian': 'z_centroid', 'z_gaussian_err': 'z_centroid_err'}, inplace=True)
 out_df['measurements_fname'] = 'no_measurements'
+out_df['n_lines'] = np.nan
 out_df['line_list'] = 'none'
 out_df['z_centroid'] = np.nan
 out_df['z_centroid_err'] = np.nan
@@ -78,6 +77,7 @@ for idx in z_df.index:
     idx_target = out_df[(out_df['x1d'] == fname) | (out_df['optext'] == fname)].index
     if len(idx_target) == 1:
         out_df.loc[idx_target, ['z_centroid', 'z_centroid_err']] = z_df.loc[idx, ['z_mean', 'z_std']].to_numpy()
+        out_df.loc[idx_target, 'n_lines'] = z_df.loc[idx, 'n_lines']
         out_df.loc[idx_target, 'line_list'] = z_df.loc[idx, 'lines']
         out_df.loc[idx_target, 'measurements_fname'] = z_df.loc[idx].name[2]
 
@@ -117,7 +117,7 @@ with rc_context(lime.theme.fig_defaults(user_fig=fig_cfg)):
     ax.set_xlabel('Redshift')  # Adding x-axis label
     ax.set_ylabel('Galaxy count')
     ax.set_title(title)  # Adding title
-    plt.savefig(source_folder/'summary'/f'CAPERS_v0.4_FIELDS_LineRedshifts_v5.png', bbox_inches='tight')
+    plt.savefig(source_folder/'summary'/f'CAPERS_v0.4_FIELDS_LineRedshifts_v6.png', bbox_inches='tight')
     # plt.show()
 
 
@@ -162,9 +162,9 @@ for field in ['COSMOS', 'EGS']:
         print(out_df.loc[idcs])
 
 # Save the file
-out_file = source_folder/'summary'/'CAPERS_v0.4_FIELDS_LineRedshifts_v5.txt'
+out_file = source_folder/'summary'/'CAPERS_v0.4_FIELDS_LineRedshifts_v6.txt'
 lime.save_frame(out_file, out_df)
 
-out_file = source_folder/'summary'/'CAPERS_v0.4_FIELDS_LineRedshifts_v5.csv'
+out_file = source_folder/'summary'/'CAPERS_v0.4_FIELDS_LineRedshifts_v6.csv'
 lime.save_frame(out_file, out_df)
 
