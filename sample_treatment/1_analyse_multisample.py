@@ -39,13 +39,14 @@ for sample in ['CAPERS-COSMOS_DR0.4']:
     lines_visualize = capers_cfg['lines_data']['lines_visualize']
     R_interpolator = read_prism_r_curve(source_folder/capers_cfg['file_structure']['prism_R_curve_file'], units_factor=10000)
 
-    # Read lines file
-    lines_fname = source_folder/'aspect_redshift_ref_table.txt'
-    redshift_bands = lime.load_frame(lines_fname)
+    # Configuration inputs
+    ref_lines = ['H1_1216A', 'H1_4340A', 'H1_4861A', 'O3_4959A', 'O3_5007A', 'H1_6563A', 'S3_9530A',
+                 'He1_10832A', 'H1_12822A', 'H1_18756A', 'H1_26259A']
+    lines_df = lime.lines_frame(line_list=ref_lines)
 
-    lines_redshift = ['H1_1216A', 'H1_4340A', 'O3_5007A', 'H1_6563A', 'S3_9530A', 'He1_10832A', 'H1_12822A',
-                      'H1_18756A', 'H1_26259A']
-    redshift_bands = redshift_bands.loc[redshift_bands.index.isin(lines_redshift)]
+    map_min_R = {300: ['H1_4861A', 'O3_4959A']}
+    bands_vsigma = 140
+    z_min, z_max, z_step = 0.1, 15, 0.005
 
     norm_flux = capers_cfg['data']['norm_flux']
     default_cfg_section = capers_cfg['default_prism_line_fitting']
